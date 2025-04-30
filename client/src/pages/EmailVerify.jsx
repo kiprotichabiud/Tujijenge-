@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { assets } from '../assets/assets'
 import { AppContent } from '../context/AppContext'
 import axios from 'axios'
@@ -52,6 +52,9 @@ const onSubmitHandler = async (e) => {
     toast.error(error.message)
   }
 }
+useEffect(() => {
+   isLoggedIn && userData  && userData.isAccountVerified && navigate("/")
+}, [isLoggedIn, userData])
 
   return (
     <div  className='flex flex-col items-center justify-center h-screen bg-gray-100 p-4 sm:p-6 relative'>
