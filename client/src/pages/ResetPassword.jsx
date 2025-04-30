@@ -1,7 +1,9 @@
+import { useNavigate } from 'react-router-dom'
 import React from 'react'
 import { assets } from '../assets/assets'
 
 const ResetPassword = () => {
+  const navigate = useNavigate();
   return (
     <div className='flex flex-col items-center justify-center h-screen bg-gray-100 p-4 sm:p-6 relative'>
       <img 
