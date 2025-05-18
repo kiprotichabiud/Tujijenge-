@@ -138,13 +138,7 @@ const Navbar = () => {
                                             Computer Training
                                         </Link>
                                         <div className="border-t border-gray-100"></div>
-                                        <Link 
-                                            to="/courses" 
-                                            className="block px-4 py-2 text-sm text-black hover:bg-orange-600 font-primary"
-                                            onClick={() => setCoursesDropdownOpen(false)}
-                                        >
-                                            View All Courses
-                                        </Link>
+                                       
                                     </div>
                                 </div>
                             )}
@@ -207,7 +201,7 @@ const Navbar = () => {
                             : 
                             <button 
                                 onClick={() => navigate('/login')}
-                                className='flex items-center gap-2 border-1 bg-transparent rounded-full px-4 py-1 md:px-6 md:py-2 text-black hover:bg-gray-50 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500'
+                                className='flex items-center gap-2 border-1 bg-transparent rounded-full px-4 py-1 md:px-6 md:py-2 text-black hover:bg-gray-50 transition-all  '
                             >
                                 <span className='text-sm font-bold font-primary md:text-base'>Login</span>
                                 <img className='w-4 md:w-5' src={assets.arrow_icon} alt="login" />
@@ -304,16 +298,7 @@ const Navbar = () => {
                                     >
                                         Computer Training
                                     </Link>
-                                    <Link 
-                                        to="/courses" 
-                                        className="block px-3 py-2 rounded-md text-base font-primary text-orange-600 hover:text-blue-700 hover:bg-gray-50"
-                                        onClick={() => {
-                                            setCoursesDropdownOpen(false)
-                                            setMobileMenuOpen(false)
-                                        }}
-                                    >
-                                        View All Courses
-                                    </Link>
+                                   
                                 </div>
                             </div>
                             
@@ -413,16 +398,7 @@ const Navbar = () => {
                                     >
                                         Computer Training
                                     </Link>
-                                    <Link 
-                                        to="/courses" 
-                                        className="block px-3 py-2 rounded-md text-base font-primary text-orange-600 hover:text-blue-700 hover:bg-gray-50"
-                                        onClick={() => {
-                                            setCoursesDropdownOpen(false)
-                                            setMobileMenuOpen(false)
-                                        }}
-                                    >
-                                        View All Courses
-                                    </Link>
+                                  
                                 </div>
                             </div>
                             

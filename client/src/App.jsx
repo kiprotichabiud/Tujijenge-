@@ -8,7 +8,7 @@ import { ToastContainer, } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 import About from './pages/About'
-import CoursesPage from './pages/CoursesPage'
+// import CoursesPage from './pages/CoursesPage'
 import Hairdressing from './pages/Hairdressing'
 import ComputerTraining from './pages/ComputerTraining'
 import Tailoring from './pages/Tailoring'
@@ -27,7 +27,7 @@ const App = () => {
         <Route path="/email-verify" element={<EmailVerify/>} />
         <Route path="/reset-password" element={<ResetPassword/>} />
         <Route path="/about" element={<About/>} />
-        <Route path="/courses" element={<CoursesPage/>} />
+        {/* <Route path="/courses" element={<CoursesPage/>} /> */}
         <Route path="/courses/hairdressing" element={<Hairdressing/>} />
         <Route path="/courses/computer-training" element={<ComputerTraining/>} />
         <Route path="/courses/tailoring" element={<Tailoring/>} />
