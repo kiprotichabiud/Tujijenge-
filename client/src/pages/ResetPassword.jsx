@@ -85,24 +85,19 @@ const ResetPassword = () => {
   }
   return (
     <div className='flex flex-col items-center justify-center h-screen bg-gray-100 p-4 sm:p-6 relative'>
-      <img 
-                     onClick={() => navigate("/")} 
-                     src={assets.logo} 
-                     alt="" 
-                     className='absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer'
-                   />
+     
 
 {
   !isEmailSent && 
-  <form onSubmit={onSubmitEmail} className='  bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm' >
+  <form onSubmit={onSubmitEmail} className='  bg-blue-900 font-primary p-8 rounded-lg shadow-lg w-96 text-sm' >
                    <h1 className=' text-white text-2xl font-semibold text-center mb-4'>Reset Password</h1>
-                   <p className=' text-center mb-6 text-indigo-300'>Enter your registered email address.</p>
-                   <div className=' flex mb-4 items-center gap-3  px-5 py-2.5 bg-slate-800 rounded-full'>
+                   <p className=' text-center mb-6 text-gray-300'>Enter your registered email address.</p>
+                   <div className=' flex mb-4 items-center gap-3  px-5 py-2.5 bg-gray-200 rounded-full'>
                     <img src={assets.mail_icon} alt=""  className=' w-3 h-3'/>
-                    <input type="email" placeholder='Email Id'  className=' bg-transparent outline-none text-cyan-50 ' value={email} onChange={e => setEmail(e.target.value)} required/>
+                    <input type="email" placeholder='Your Email'  className=' bg-transparent outline-none text-black ' value={email} onChange={e => setEmail(e.target.value)} required/>
                    </div>
                    
-                   <button className=' w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition-all'>
+                   <button className=' w-full bg-blue-900 text-white py-2 border-2 rounded-lg hover:bg-blue-800 transition-all'>
                     Submit
                    </button>
                    </form>
