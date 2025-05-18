@@ -181,7 +181,7 @@ const Navbar = () => {
                                                     sendVerificationOtp()
                                                     setDropdownOpen(false)
                                                 }}
-                                                className='block w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-100'
+                                                className='block w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-100 font-primary'
                                             >
                                                 Verify Email
                                             </button>
@@ -191,7 +191,7 @@ const Navbar = () => {
                                                 logout()
                                                 setDropdownOpen(false)
                                             }}
-                                            className='block w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-100'
+                                            className='block w-full text-left px-4 py-2 text-sm text-black hover:bg-gray-100 font-primary'
                                         >
                                             Logout
                                         </button>

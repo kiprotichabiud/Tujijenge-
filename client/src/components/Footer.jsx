@@ -54,7 +54,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-100 text-black mx-4 sm:mx-6 lg:mx-8 my-8 rounded-3xl shadow-lg font-primary">
+    <footer className="bg-orange-50 text-black mx-4 sm:mx-6 lg:mx-8 my-8 rounded-3xl shadow-lg font-primary">
       <div className="max-w-6xl mx-auto px-6 py-12 md:px-8 md:py-16">
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
