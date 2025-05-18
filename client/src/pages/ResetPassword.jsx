@@ -106,9 +106,9 @@ const ResetPassword = () => {
 
 {
   !isOtpSubmitted && isEmailSent && 
-  <form onSubmit={onSubmitOtp} className='  bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm' >
+  <form onSubmit={onSubmitOtp} className='  bg-blue-900 font-primary p-8 rounded-lg shadow-lg w-96 text-sm' >
   <h1 className=' text-white text-2xl font-semibold text-center mb-4'>Reset Password</h1>
-  <p className=' text-center mb-6 text-indigo-300'>Enter your registered email address.</p>
+  <p className=' text-center mb-6 text-gray-300'>Enter Otp Sent.</p>
   <div className=' flex justify-between mb-8' onPaste={handlePaste}>
                 {Array(6).fill(0).map((_, index) => (
                   <input 
@@ -116,7 +116,7 @@ const ResetPassword = () => {
                     key={index}
                     type="text" 
                     maxLength={1} 
-                    className=' w-12 h-12 text-center text-2xl font-semibold border border-gray-500 rounded-lg bg-slate-800 text-white placeholder:text-gray-500 focus:outline-none focus:border-indigo-500 focus:ring focus:ring-indigo-200' 
+                    className=' w-12 h-12 text-center text-2xl font-semibold border border-gray-500 rounded-lg bg-gray-300 text-gray-800 placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring focus:ring-blue-200' 
                     required
                     ref={e => inputRefs.current[index] = e}
                     onInput={(e)=> handleInput(e, index)}
@@ -127,7 +127,7 @@ const ResetPassword = () => {
 
               </div>
   
-  <button className=' w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition-all'>
+  <button className=' w-full bg-blue-900 border-2 text-white py-2 rounded-lg hover:bg-blue-800 transition-all'>
    Submit
   </button>
   </form>
@@ -136,14 +136,14 @@ const ResetPassword = () => {
 
 {
   isOtpSubmitted && isEmailSent &&
-  <form onSubmit={onSubmitNewPassword} className='  bg-slate-900 p-8 rounded-lg shadow-lg w-96 text-sm'>
+  <form onSubmit={onSubmitNewPassword} className='  bg-blue-900 p-8 rounded-lg shadow-lg w-96 font-primary text-sm'>
   <h1 className=' text-white text-2xl font-semibold text-center mb-4'>New Password</h1>
-  <p className=' text-center mb-6 text-indigo-300'>Enter the new Password below.</p>
-  <div className=' flex mb-4 items-center gap-3  px-5 py-2.5 bg-slate-800 rounded-full'>
+  <p className=' text-center mb-6 text-gray-300'>Enter the new Password below.</p>
+  <div className=' flex mb-4 items-center gap-3  px-5 py-2.5 bg-gray-300 rounded-full'>
    <img src={assets.lock_icon} alt=""  className=' w-3 h-3'/>
-   <input type="password" placeholder='Password'  className=' bg-transparent outline-none text-cyan-50 ' value={newPassword} onChange={e => setNewPassword(e.target.value)} required/>
+   <input type="password" placeholder='Password'  className=' bg-transparent outline-none text-gray-900 ' value={newPassword} onChange={e => setNewPassword(e.target.value)} required/>
   </div>
-  <button className=' w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition-all'>
+  <button className=' w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-600 border-2 transition-all'>
    Submit
   </button>
   </form>
