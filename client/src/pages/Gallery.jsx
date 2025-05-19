@@ -6,8 +6,8 @@ const Gallery = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [nextCursor, setNextCursor] = useState(null);
   const [error, setError] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null); // New state for lightbox
 
-  // Use the correct base URL for your backend
   const API_URL = 'http://localhost:5000/api/gallery';
 
   const fetchImages = async (cursor = null) => {
@@ -17,18 +17,11 @@ const Gallery = () => {
     try {
       const res = await axios.get(API_URL, {
         params: { next_cursor: cursor },
-        responseType: 'json',
-        headers: {
-          'Accept': 'application/json'
-        },
-        withCredentials: true,
-        timeout: 15000
       });
       
       const responseData = res.data;
       
-      if (responseData && typeof responseData === 'object' && Array.isArray(responseData.images)) {
-        // Set the images state
+      if (responseData && Array.isArray(responseData.images)) {
         setImages(prev => cursor ? [...prev, ...responseData.images] : responseData.images);
         setNextCursor(responseData.nextCursor);
         
@@ -50,7 +43,32 @@ const Gallery = () => {
   }, []);
 
   return (
-    <div className=" mt-24 font-primary p-4">
+    <div className="mt-24 font-primary p-4">
+      {/* Lightbox Modal */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div className="relative max-w-4xl w-full max-h-[90vh]">
+            <button 
+              className="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300 z-50"
+              onClick={() => setSelectedImage(null)}
+            >
+              &times;
+            </button>
+            <div className="flex justify-center items-center h-full">
+              <img
+                src={selectedImage.url}
+                alt={selectedImage.title || "Full view"}
+                className="max-w-full max-h-[80vh] object-contain"
+              />
+            </div>
+            
+          </div>
+        </div>
+      )}
+
       <h1 className="text-3xl font-bold mb-6 text-center text-orange-600">
         Tujijenge Gallery
       </h1>
@@ -69,11 +87,12 @@ const Gallery = () => {
       )}
 
       {images.length > 0 && (
-        <div className="grid  grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
           {images.map((img) => (
             <div
               key={img.id}
-              className=" transition-shadow duration-300"
+              className="transition-shadow duration-300 hover:shadow-lg cursor-pointer"
+              onClick={() => setSelectedImage(img)} // Added click handler
             >
               <div className="relative pb-[66%]">
                 <img
@@ -88,11 +107,13 @@ const Gallery = () => {
                   }}
                 />
               </div>
+             
             </div>
           ))}
         </div>
       )}
 
+      {/* Rest of your existing code remains unchanged */}
       {images.length > 0 && isLoading && (
         <div className="flex justify-center py-4">
           <p>Loading more images...</p>
@@ -103,7 +124,7 @@ const Gallery = () => {
         <div className="flex justify-center mt-6">
           <button
             onClick={() => fetchImages(nextCursor)}
-            className="px-6 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-lg transition"
+            className="px-6 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold  transition"
           >
             Load More
           </button>
