@@ -121,7 +121,7 @@ const Gallery = () => {
       )}
 
       {nextCursor && !isLoading && (
-        <div className="flex justify-center mt-6">
+        <div className="flex justify-center mt-10 mb-10">
           <button
             onClick={() => fetchImages(nextCursor)}
             className="px-6 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold  transition"
