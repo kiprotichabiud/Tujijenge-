@@ -178,8 +178,8 @@ export default function Application() {
             {courses.map((course, index) => (
               <motion.div 
                 key={index} 
-                className={`rounded-lg p-6 transition-all ${course.featured ? 'border-gray-200' : 'border border-gray-200'}`}
-                style={{ borderColor: course.featured ? colors.orange : '' }}
+                className={`rounded-lg p-6 transition-all ${course.featured ? 'border border-gray-200' : 'border border-gray-200'}`}
+               
                 variants={itemVariants}
                 whileHover={cardHoverVariants.hover}
                 transition={{ delay: index * 0.1 }}

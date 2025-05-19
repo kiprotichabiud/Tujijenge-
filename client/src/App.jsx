@@ -13,7 +13,7 @@ import Hairdressing from './pages/Hairdressing'
 import ComputerTraining from './pages/ComputerTraining'
 import Tailoring from './pages/Tailoring'
 import Apply from './pages/Apply'
-import Blog from './pages/Blog'
+import Gallery from './pages/Gallery'
 import Navbar from './components/Navbar'
 
 const App = () => {
@@ -32,7 +32,7 @@ const App = () => {
         <Route path="/courses/computer-training" element={<ComputerTraining/>} />
         <Route path="/courses/tailoring" element={<Tailoring/>} />
         <Route path="/apply" element={<Apply/>} />
-        <Route path="/blog" element={<Blog/>} />
+        <Route path="/gallery" element={<Gallery/>} />
 
 
 

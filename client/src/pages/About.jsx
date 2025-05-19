@@ -130,7 +130,7 @@ const AboutUs = () => {
               <div className="w-24 h-1 bg-gray-300"></div>
               <p className="text-xl leading-relaxed text-gray-700">
                 Founded with the vision to transform the recruitment landscape, 
-                <span className="font-bold text-black"> Tujijenge</span> has evolved into 
+                <span className="font-bold "> Tujijenge</span> has evolved into 
                 a leading force in connecting exceptional talent with forward-thinking companies.
               </p>
               <p className="text-lg leading-relaxed text-gray-600">
@@ -145,7 +145,7 @@ const AboutUs = () => {
               <div className="aspect-square relative z-10 rounded-2xl overflow-hidden shadow-2xl transform   transition-all duration-500">
                 <div className="absolute inset-0  opacity-90"></div>
                 <img 
-                  src="https://media.istockphoto.com/id/533274163/photo/young-woman-presenting-her-ideas-to-colleagues.jpg?s=612x612&w=0&k=20&c=lb6-gAnSEqQlOu6gFvYr_-jjX9I0ADFc0cxU93sziN8=" 
+                  src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/485381793_4067583706819192_6552606714511235134_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=O3H6UByzN4YQ7kNvwH-LYay&_nc_oc=AdkfHHHtC14Vbcfi79aFt_AFYAaRYFG_f-ZzrJser094MgplO-6MeUYoAxpL-u86lwU&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=swBuxPrVOZAABSxFXy3mGw&oh=00_AfIL7rijwoyhe0_98eG-2Pb168G_uWHpBfmwL6LLHx-NFA&oe=682FE6D7" 
                   alt="" 
                   className="w-full h-full object-cover mix-blend-overlay" 
                 />

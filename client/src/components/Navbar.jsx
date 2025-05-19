@@ -152,11 +152,12 @@ const Navbar = () => {
                         </Link>
                        
                         <Link 
-                            to="/blog" 
+                            to="/gallery" 
                             className="text-black hover:text-orange-600 font-bold transition-colors px-3 py-2 rounded-md"
                         >
-                            Blog
+                            Gallery
                         </Link>
+                        
                     </div>
                     
                     {/* Desktop User Profile / Login Button */}
@@ -311,11 +312,11 @@ const Navbar = () => {
                             </Link>
                             
                             <Link 
-                                to="/blog" 
+                                to="/gallery" 
                                 className="block px-3 py-2 rounded-md text-base font-primary text-black hover:text-orange-600 hover:bg-gray-50"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
-                                Blog
+                                Gallery
                             </Link>
                             
                             {!userData.isAccountVerified && (
@@ -411,11 +412,11 @@ const Navbar = () => {
                             </Link>
                            
                             <Link 
-                                to="/blog" 
+                                to="/gallery" 
                                 className="block px-3 py-2 rounded-md text-base font-primary text-black hover:text-orange-600 hover:bg-gray-50"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
-                                Blog
+                                Gallery
                             </Link>
                             
                             <div className="pt-2">
