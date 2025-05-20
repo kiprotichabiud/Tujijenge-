@@ -276,16 +276,13 @@ export default function Application() {
             transition={{ delay: 1, type: "spring" }}
           >
             <motion.button 
-              onClick={() => setActiveStep(1)}
-              className="py-2 px-6 sm:py-3 sm:px-8 rounded-md text-base sm:text-lg text-white transition-colors"
-              style={{ backgroundColor: colors.orange, fontFamily: 'var(--font-primary, sans-serif)' }}
-              whileHover={{ scale: 1.05, boxShadow: "0 5px 15px rgba(0, 0, 0, 0.1)" }}
+              className="bg-orange-500 text-white font-bold py-3 px-6 rounded-md shadow-lg transition-colors duration-300 hover:bg-orange-600"
+              style={{ fontFamily: 'var(--font-primary, sans-serif)' }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
+              onClick={() => navigate('/apply')}
             >
-              Begin Your Application
+              Start Your Application
             </motion.button>
           </motion.div>
         </motion.div>

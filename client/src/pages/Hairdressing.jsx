@@ -74,9 +74,9 @@ const Hairdressing = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="flex flex-wrap gap-4"
           >
-            <button className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-6 rounded-full shadow-lg transition duration-300">
+             <a href="/apply" className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">
               Apply Now
-            </button>
+            </a>
             
           </motion.div>
         </div>
@@ -241,9 +241,9 @@ const Hairdressing = () => {
             Limited seats available for our next intake starting {courseDetails.startDates[0]}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">
+             <a href="/apply" className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">
               Apply Now
-            </button>
+            </a>
             
           </div>
         </div>

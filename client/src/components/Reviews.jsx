@@ -160,12 +160,9 @@ export default function Testimonials() {
               Join the ranks of successful businesses that have partnered with us.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button 
-                className="hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition-colors duration-300 shadow-md font-primary text-sm sm:text-base"
-                style={{ backgroundColor: colors.orange, color: 'white' }}
-              >
+              <a href="/apply" className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">
               Apply Now
-              </button>
+            </a>
               
             </div>
            
