@@ -12,33 +12,89 @@ const Apply = () => {
   const navigate = useNavigate();
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setError(null);
     
-    // Simulate API call with timeout
-    setTimeout(() => {
-      console.log("Form submitted:", formData);
+    // Client-side validation
+    if (!formData.fullName || !formData.email || !formData.phone || !formData.program) {
+      setError("Please fill in all required fields");
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      // Make sure the URL is correct - this should match your backend route
+      // If you're running the frontend on a different port than the backend,
+      // you'll need to specify the full URL here
+      const API_URL = 'http://localhost:5000';
+      
+      const response = await fetch(`${API_URL}/api/applications`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+        // Add credentials if you're using cookies for auth
+        // credentials: 'include',
+      });
+
+      // First check if response exists
+      if (!response) {
+        throw new Error('No response from server');
+      }
+
+      // Get response text first (might not be JSON)
+      const responseText = await response.text();
+      let responseData = {};
+      
+      // Try to parse JSON if there's content
+      if (responseText) {
+        try {
+          responseData = JSON.parse(responseText);
+        } catch (parseError) {
+          console.error('Failed to parse JSON:', parseError);
+          throw new Error('Server returned invalid data');
+        }
+      }
+
+      // Handle non-OK responses
+      if (!response.ok) {
+        const errorMessage = responseData.message || 
+                           responseData.error || 
+                           `Server error (${response.status})`;
+        throw new Error(errorMessage);
+      }
+
+      // Success case
+      console.log("Application submitted:", responseData);
       setIsLoading(false);
       setSubmitted(true);
       
-      // Redirect to home after 5 seconds
+      // Redirect to home after 10 seconds
       setTimeout(() => {
         navigate("/");
-      }, 5000);
-    }, 1500);
+      }, 10000);
+    } catch (err) {
+      setIsLoading(false);
+      setError(err.message || 'Failed to submit application. Please try again.');
+      console.error("Submission error:", err);
+    }
   };
 
+  // Rest of your component remains the same
   return (
-    <section className="min-h-screen bg-gradient-to-br from-blue-50 to-amber-50 py-12 px-4 sm:px-6 lg:px-8 flex items-center">
-      <div className="max-w-2xl w-full mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+    <section className="min-h-screen font-primary  py-12 px-4 sm:px-6 lg:px-8 flex items-center ">
+      <div className="max-w-2xl w-full mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mt-18">
         {/* Header with gradient background */}
-        <div className="bg-gradient-to-r from-blue-600 to-amber-500 p-6 text-center">
+        <div className="bg-blue-900 p-6 text-center">
           <h1 className="text-3xl font-bold text-white">Program Application</h1>
           <p className="text-blue-100 mt-2">
             {submitted 
@@ -51,8 +107,8 @@ const Apply = () => {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="relative w-16 h-16">
-                <div className="absolute inset-0 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-                <div className="absolute inset-2 border-4 border-amber-500 border-b-transparent rounded-full animate-spin animation-delay-200"></div>
+                <div className="absolute inset-0 border-4 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
+                <div className="absolute inset-2 border-4 border-orange-600 border-b-transparent rounded-full animate-spin animation-delay-200"></div>
               </div>
               <p className="mt-6 text-lg font-medium text-gray-700">Processing your application...</p>
             </div>
@@ -64,13 +120,28 @@ const Apply = () => {
                 </svg>
               </div>
               <h2 className="text-2xl font-bold text-gray-800 mb-2">Application Submitted!</h2>
-              <p className="text-gray-600 mb-6">Thank you for applying. We'll contact you soon.</p>
+              <p className="text-gray-600 mb-6">Thank you for applying. We'll get back to you soon.</p>
               <div className="w-full bg-blue-50 rounded-lg p-4">
-                <p className="text-sm text-blue-800">You'll be redirected automatically in 5 seconds...</p>
+               
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {error && (
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                  <div className="flex">
+                    <div className="flex-shrink-0">
+                      <svg className="h-5 w-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div className="ml-3">
+                      <p className="text-sm text-red-700">{error}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -85,6 +156,7 @@ const Apply = () => {
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                       placeholder="Your full name"
+                      maxLength="100"
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                       <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -130,6 +202,8 @@ const Apply = () => {
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                       placeholder="+254 700 000000"
+                      pattern="[0-9\-\+]{9,15}"
+                      title="Please enter a valid phone number (9-15 digits)"
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                       <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -152,11 +226,9 @@ const Apply = () => {
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition appearance-none"
                     >
                       <option value="">Select a program</option>
-                      <option value="Tailoring">Tailoring & Fashion Design</option>
-                      <option value="Hairdressing">Hairdressing & Beauty</option>
-                      <option value="Computer">Computer Packages</option>
-                      <option value="Carpentry">Carpentry & Woodwork</option>
-                      <option value="Cooking">Culinary Arts</option>
+                      <option value="Computer">Computer Training</option>
+                      <option value="Hairdressing">Hairdressing</option>
+                      <option value="Tailoring">Tailoring</option>
                     </select>
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                       <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -177,6 +249,7 @@ const Apply = () => {
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                     placeholder="Tell us about your expectations or any special requirements..."
+                    maxLength="500"
                   ></textarea>
                 </div>
               </div>
@@ -184,7 +257,7 @@ const Apply = () => {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-600 to-amber-500 hover:from-blue-700 hover:to-amber-600 text-white font-bold py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center"
+                  className="w-full bg-blue-900 hover:bg-blue-800 border-2 text-white font-bold py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center"
                   disabled={isLoading}
                 >
                   {isLoading ? (

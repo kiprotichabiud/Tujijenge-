@@ -6,6 +6,7 @@ import connectDB from './config/mongodb.js';
 import authRouter from './routes/authRoutes.js';
 import userRouter from './routes/userRoutes.js';
 import galleryRoutes from './routes/gallery.js';
+import applicationRoutes from './routes/applicationRoutes.js';
 
 
 
@@ -34,6 +35,7 @@ app.get('/', (req, res) =>{
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
 app.use('/api/gallery', galleryRoutes);
+app.use('/api/applications', applicationRoutes);
 
 
 app.listen(PORT, () => {
