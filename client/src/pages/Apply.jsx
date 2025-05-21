@@ -32,29 +32,39 @@ const Apply = () => {
       return;
     }
 
-    // Ensure proper URL formatting - this is likely the source of the 404 error
-    // Make sure the API_URL is correct and the endpoint path matches what your backend expects
-    const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+    // Make sure program matches the enum values defined in your Mongoose schema
+    if (!['Computer', 'Hairdressing', 'Tailoring'].includes(program)) {
+      setError("Program must be one of: Computer, Hairdressing, or Tailoring");
+      setIsLoading(false);
+      return;
+    }
+
+    // Get the base URL from environment variable or use default
+    const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+    
+    // This is the correct endpoint based on your backend code
+    const endpoint = `${BASE_URL}/api/applications`;
+    
+    console.log("Sending application to:", endpoint);
+    console.log("With data:", formData);
     
     try {
-      console.log("Sending request to:", `${API_URL}/api/applications`);
-      console.log("With data:", formData);
-      
-      const response = await fetch(`${API_URL}/api/applications`, {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
-          // You might need CORS headers if cross-origin
           'Accept': 'application/json'
         },
-        credentials: 'include', // Include cookies if needed for authentication
+        credentials: 'include', // Include cookies since your backend uses cookieParser
         body: JSON.stringify(formData),
       });
 
-      if (!response) throw new Error('No response from server');
+            console.log("Response status:", response.status);
+        
+      if (!response) {
+        throw new Error('No response from server');
+      }
       
-      console.log("Response status:", response.status);
-
       const text = await response.text();
       console.log("Response text:", text);
       
@@ -79,7 +89,16 @@ const Apply = () => {
 
     } catch (err) {
       console.error("Submission error:", err);
-      setError(err.message || "Submission failed.");
+      
+      // Provide more specific error messages based on common scenarios
+      if (err.message.includes('Failed to fetch') || err.message === 'Network error') {
+        setError("Cannot connect to server. Please check your internet connection or try again later.");
+      } else if (err.message.includes('cors')) {
+        setError("Cross-origin request blocked. Please contact the administrator.");
+      } else {
+        setError(err.message || "Submission failed.");
+      }
+      
       setIsLoading(false);
     }
   };
@@ -182,16 +201,19 @@ const Apply = () => {
                   <label htmlFor="program" className="block text-sm font-medium text-gray-700">
                     Program <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
+                  <select
                     name="program"
                     id="program"
                     required
                     value={formData.program}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                    placeholder="e.g. Hairdressing, Computer, Tailoring"
-                  />
+                  >
+                    <option value="">Select a program</option>
+                    <option value="Computer">Computer</option>
+                    <option value="Hairdressing">Hairdressing</option>
+                    <option value="Tailoring">Tailoring</option>
+                  </select>
                 </div>
 
                 <div className="sm:col-span-2">
