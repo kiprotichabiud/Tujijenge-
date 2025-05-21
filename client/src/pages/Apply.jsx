@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Apply = () => {
@@ -12,7 +12,54 @@ const Apply = () => {
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [diagnosticInfo, setDiagnosticInfo] = useState({});
   const navigate = useNavigate();
+
+  // Check server connectivity on component mount
+  useEffect(() => {
+    const checkServerConnectivity = async () => {
+      const baseUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+      
+      console.log("🔍 DIAGNOSTIC: Checking server connectivity...");
+      console.log("🔍 Backend URL from env:", import.meta.env.VITE_BACKEND_URL);
+      console.log("🔍 Using URL:", baseUrl);
+      
+      try {
+        // Test the root endpoint first
+        const response = await fetch(`${baseUrl}/`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+        
+        console.log("🔍 Root endpoint response status:", response.status);
+        
+        if (response.ok) {
+          const text = await response.text();
+          console.log("🔍 Root endpoint response:", text);
+          setDiagnosticInfo(prev => ({
+            ...prev,
+            serverReachable: true,
+            rootResponse: text
+          }));
+        } else {
+          setDiagnosticInfo(prev => ({
+            ...prev,
+            serverReachable: false,
+            rootError: `Status: ${response.status}`
+          }));
+        }
+      } catch (err) {
+        console.log("🔍 Server connectivity error:", err.message);
+        setDiagnosticInfo(prev => ({
+          ...prev,
+          serverReachable: false,
+          rootError: err.message
+        }));
+      }
+    };
+
+    checkServerConnectivity();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,21 +79,13 @@ const Apply = () => {
       return;
     }
 
-    // Make sure program matches the enum values defined in your Mongoose schema
-    if (!['Computer', 'Hairdressing', 'Tailoring'].includes(program)) {
-      setError("Program must be one of: Computer, Hairdressing, or Tailoring");
-      setIsLoading(false);
-      return;
-    }
-
-    // Get the base URL from environment variable or use default
-    const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+    const baseUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+    const endpoint = `${baseUrl}/api/applications`;
     
-    // This is the correct endpoint based on your backend code
-    const endpoint = `${BASE_URL}/api/applications`;
-    
-    console.log("Sending application to:", endpoint);
-    console.log("With data:", formData);
+    console.log("🚀 SUBMISSION ATTEMPT:");
+    console.log("🚀 Full URL:", endpoint);
+    console.log("🚀 Data being sent:", formData);
+    console.log("🚀 Current origin:", window.location.origin);
     
     try {
       const response = await fetch(endpoint, {
@@ -55,50 +94,40 @@ const Apply = () => {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        credentials: 'include', // Include cookies since your backend uses cookieParser
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
-            console.log("Response status:", response.status);
+      console.log("📡 Response received:");
+      console.log("📡 Status:", response.status);
+      console.log("📡 Status Text:", response.statusText);
+      console.log("📡 Headers:", Object.fromEntries(response.headers.entries()));
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log("❌ Error response body:", errorText);
         
-      if (!response) {
-        throw new Error('No response from server');
-      }
-      
-      const text = await response.text();
-      console.log("Response text:", text);
-      
-      let data = {};
-      if (text) {
-        try {
-          data = JSON.parse(text);
-        } catch (err) {
-          console.error("Error parsing response:", err);
-          throw new Error("Server returned invalid data");
+        if (response.status === 404) {
+          throw new Error(`404 Error: The endpoint ${endpoint} was not found on the server. Check if your backend server is running and the route is correctly defined.`);
+        } else if (response.status === 500) {
+          throw new Error(`500 Error: Server internal error. Check server logs.`);
+        } else if (response.status === 0) {
+          throw new Error(`Network Error: Cannot reach the server at ${baseUrl}. Check if the server is running.`);
+        } else {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
       }
 
-      if (!response.ok) {
-        const message = data.message || data.error || `Server error (${response.status})`;
-        throw new Error(message);
-      }
-
+      const responseData = await response.json();
+      console.log("✅ Success response:", responseData);
+      
       setSubmitted(true);
       setIsLoading(false);
       setTimeout(() => navigate("/"), 10000);
 
     } catch (err) {
-      console.error("Submission error:", err);
-      
-      // Provide more specific error messages based on common scenarios
-      if (err.message.includes('Failed to fetch') || err.message === 'Network error') {
-        setError("Cannot connect to server. Please check your internet connection or try again later.");
-      } else if (err.message.includes('cors')) {
-        setError("Cross-origin request blocked. Please contact the administrator.");
-      } else {
-        setError(err.message || "Submission failed.");
-      }
-      
+      console.error("💥 Submission error:", err);
+      setError(err.message);
       setIsLoading(false);
     }
   };
@@ -113,12 +142,46 @@ const Apply = () => {
           </p>
         </div>
 
+        {/* Diagnostic Information Panel */}
+        <div className="bg-gray-50 p-4 border-b">
+          <details className="cursor-pointer">
+            <summary className="font-semibold text-sm text-gray-700">🔧 Connection Diagnostics (Click to expand)</summary>
+            <div className="mt-3 text-xs space-y-2">
+              <div>
+                <strong>Backend URL:</strong> {import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"}
+              </div>
+              <div>
+                <strong>Target Endpoint:</strong> {(import.meta.env.VITE_BACKEND_URL || "http://localhost:5000") + "/api/applications"}
+              </div>
+              <div>
+                <strong>Frontend Origin:</strong> {window.location.origin}
+              </div>
+              <div>
+                <strong>Server Status:</strong> 
+                <span className={diagnosticInfo.serverReachable ? "text-green-600" : "text-red-600"}>
+                  {diagnosticInfo.serverReachable ? " ✅ Reachable" : " ❌ Not Reachable"}
+                </span>
+              </div>
+              {diagnosticInfo.rootResponse && (
+                <div>
+                  <strong>Server Response:</strong> {diagnosticInfo.rootResponse}
+                </div>
+              )}
+              {diagnosticInfo.rootError && (
+                <div>
+                  <strong>Connection Error:</strong> <span className="text-red-600">{diagnosticInfo.rootError}</span>
+                </div>
+              )}
+            </div>
+          </details>
+        </div>
+
         <div className="p-8">
           {isLoading ? (
             <div className="flex flex-col items-center py-12">
               <div className="relative w-16 h-16">
                 <div className="absolute inset-0 border-4 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
-                <div className="absolute inset-2 border-4 border-orange-600 border-b-transparent rounded-full animate-spin animation-delay-200"></div>
+                <div className="absolute inset-2 border-4 border-orange-600 border-b-transparent rounded-full animate-spin"></div>
               </div>
               <p className="mt-6 text-lg font-medium text-gray-700">Processing your application...</p>
             </div>
@@ -137,8 +200,9 @@ const Apply = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4 text-sm text-red-700">
-                  {error}
+                <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                  <div className="text-sm text-red-700 font-medium mb-2">Submission Failed:</div>
+                  <div className="text-sm text-red-600">{error}</div>
                 </div>
               )}
 
