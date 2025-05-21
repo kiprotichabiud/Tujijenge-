@@ -32,23 +32,38 @@ const Apply = () => {
       return;
     }
 
+    // Ensure proper URL formatting - this is likely the source of the 404 error
+    // Make sure the API_URL is correct and the endpoint path matches what your backend expects
     const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
-
+    
     try {
+      console.log("Sending request to:", `${API_URL}/api/applications`);
+      console.log("With data:", formData);
+      
       const response = await fetch(`${API_URL}/api/applications`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          // You might need CORS headers if cross-origin
+          'Accept': 'application/json'
+        },
+        credentials: 'include', // Include cookies if needed for authentication
         body: JSON.stringify(formData),
       });
 
       if (!response) throw new Error('No response from server');
+      
+      console.log("Response status:", response.status);
 
       const text = await response.text();
+      console.log("Response text:", text);
+      
       let data = {};
       if (text) {
         try {
           data = JSON.parse(text);
-        } catch {
+        } catch (err) {
+          console.error("Error parsing response:", err);
           throw new Error("Server returned invalid data");
         }
       }
