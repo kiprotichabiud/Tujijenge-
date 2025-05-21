@@ -51,7 +51,7 @@ const Apply = () => {
       }
 
       // Get response text first (might not be JSON)
-      const responseText = await response.text();
+      const responseText = response.data;
       let responseData = {};
       
       // Try to parse JSON if there's content
