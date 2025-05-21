@@ -34,8 +34,8 @@ const Apply = () => {
       // Make sure the URL is correct - this should match your backend route
       // If you're running the frontend on a different port than the backend,
       // you'll need to specify the full URL here
-      const API_URL = 'https://authentication-0wl9.onrender.com';
-      
+      const API_URL = import.meta.env.VITE_BACKEND_URL;
+
       const response = await fetch(`${API_URL}/api/applications`, {
         method: 'POST',
         headers: {
