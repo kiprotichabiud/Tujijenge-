@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const Apply = () => {
   const [formData, setFormData] = useState({
@@ -34,13 +35,12 @@ const Apply = () => {
       // Make sure the URL is correct - this should match your backend route
       // If you're running the frontend on a different port than the backend,
       // you'll need to specify the full URL here
-      
-      const response = await fetch('https://authentication-0wl9.onrender.com/api/applications', {
-        method: 'POST',
+
+      const response = await axios.post('https://authentication-0wl9.onrender.com/api/applications', {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        data: JSON.stringify(formData),
         // Add credentials if you're using cookies for auth
         // credentials: 'include',
       });
