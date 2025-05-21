@@ -38,13 +38,13 @@ const AboutUs = () => {
     },
     {
       name: "Christopher Cheruiyot",
-      role: "Tresurer & COO",
+      role: "Secretary & CTO",
       image: assets.team2,
       
     },
     {
       name: "Isaac Songok",
-      role: "Secretary & CTO",
+      role: "Treasurer & COO",
       image: assets.team3,
       
     },
@@ -55,12 +55,12 @@ const AboutUs = () => {
     { 
       name: "Excellence", 
       icon: <Award className="w-8 h-8 text-white" />,
-      description: "We deliver exceptional recruitment solutions that exceed expectations"
+      description: "We strive for the highest standards in everything we do"
     },
     { 
       name: "Integrity", 
       icon: <CheckCircle className="w-8 h-8 text-white" />,
-      description: "We uphold the highest standards of honesty and transparency"
+      description: "We uphold honesty and transparency in all our interactions"
     },
     { 
       name: "Innovation", 
@@ -76,10 +76,10 @@ const AboutUs = () => {
 
   // Stats
   const stats = [
-    { value: "25+", label: "prestigious awards received" },
-    { value: "10+", label: "years of proven success" },
-    { value: "95%", label: "client satisfaction rate" },
-    { value: "500+", label: "successful placements yearly" }
+   { value: "300+", label: "youth trained " },
+  { value: "3+", label: "years of excellence" },
+  { value: "8+", label: "experienced instructors" },
+  { value: "300+", label: "lives transformed" }
   ];
 
   const [heroRef, heroInView] = useInViewAnimation(0.1);
@@ -105,8 +105,8 @@ const AboutUs = () => {
               Who we are
             </h1>
             <p className="text-xl lg:text-2xl text-gray-900 max-w-3xl mx-auto">
-              Building stronger teams and empowering businesses through 
-              tailored recruitment solutions and expert talent acquisition
+               We are a community-driven organization empowering youth and young adults with 
+    practical training, entrepreneurial skills, and business opportunities
             </p>
           </div>
           
@@ -127,17 +127,12 @@ const AboutUs = () => {
               <h2 className="text-3xl lg:text-4xl font-bold text-orange-600">
                 Our Story
               </h2>
-              <div className="w-24 h-1 bg-gray-300"></div>
+              <div className="w-24 h-1 bg-orange-600"></div>
               <p className="text-xl leading-relaxed text-gray-700">
-                Founded with the vision to transform the recruitment landscape, 
-                <span className="font-bold "> Tujijenge</span> has evolved into 
-                a leading force in connecting exceptional talent with forward-thinking companies.
+                Founded in 2023, Tujijenge Community Developers began as a community-driven initiative. What started with a few trainees has grown into a movement impacting hundreds annually.
               </p>
               <p className="text-lg leading-relaxed text-gray-600">
-                Our journey began with a simple belief: recruitment should be personalized, 
-                efficient, and transformative for both businesses and candidates. Today, 
-                we've grown into a team of dedicated specialists who understand the unique 
-                challenges of modern workforce development.
+                Our goal is to empower youth and young adults with practical training, entrepreneurial skills, and business opportunities. We believe in the potential of every individual to create positive change in their lives and communities.
               </p>
             </div>
             
@@ -199,9 +194,9 @@ const AboutUs = () => {
               </div>
               <h3 className="text-2xl font-bold mb-4 text-blue-900">Our Vision</h3>
               <p className="text-lg leading-relaxed text-gray-700">
-                To be the catalyst that transforms how businesses build their teams, 
-                creating meaningful connections that drive innovation and growth in 
-                a rapidly evolving global economy.
+                To be a leading force in transforming communities through 
+                innovative training and development programs that empower youth 
+                to become skilled, confident, and socially responsible leaders.
               </p>
             </div>
             
@@ -211,9 +206,9 @@ const AboutUs = () => {
               </div>
               <h3 className="text-2xl font-bold mb-4 text-blue-700">Our Mission</h3>
               <p className="text-lg leading-relaxed text-gray-700">
-                To deliver exceptional talent solutions that empower organizations 
-                to achieve their strategic objectives while helping professionals 
-                find opportunities where they can thrive.
+                To empower youth and young adults through practical training, 
+                entrepreneurial skills, and business opportunities, fostering 
+                self-reliance and sustainable development in our communities.
               </p>
             </div>
           </div>
@@ -234,7 +229,7 @@ const AboutUs = () => {
             </h2>
             <div className="w-24 h-1 bg-orange-50 mx-auto"></div>
             <p className="text-xl mt-6 max-w-2xl mx-auto text-gray-600">
-              The principles that guide our approach to recruitment excellence
+              Our core values define who we are and guide our actions as we work towards our mission.
             </p>
           </div>
           
@@ -273,9 +268,9 @@ const AboutUs = () => {
           </h2>
           <div className="w-24 h-1 bg-gray-800 mx-auto mb-12"></div>
           <p className="text-2xl lg:text-3xl font-light max-w-4xl mx-auto leading-relaxed text-gray-700">
-            To transform the recruitment experience by connecting 
-            <span className="font-medium text-blue-900"> the right talent with the right opportunity </span> 
-            at the right time, creating lasting value for businesses and professionals alike.
+               To connect <span className="font-medium text-blue-900">community members with training resources,</span> 
+  entrepreneurial skills, and market opportunities that transform potential into prosperity.
+
           </p>
         </div>
       </section>
@@ -289,8 +284,8 @@ const AboutUs = () => {
         
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-black">
-              Meet the experts behind<br />your recruitment success
+            <h2 className="text-2xl lg:text-3xl font-bold mb-6 text-orange-600">
+              Meet Our Team
             </h2>
             <div className="w-24 h-1 bg-gray-800 mx-auto"></div>
           </div>
@@ -336,13 +331,17 @@ const AboutUs = () => {
             <Star className="w-12 h-12 text-orange-600 mx-auto" />
           </div>
           <blockquote className="text-2xl lg:text-3xl font-light mb-10">
-           "Tujijenge transformed our community. Their personalized training and commitment to empowering youth through skill development helped us nurture talent that’s now driving real change and growth in our area."
+           "Tujijenge transformed our community. The personalized training and commitment to empowering youth through skill development helped us nurture talent that’s now driving real change and growth in our area."
           </blockquote>
           <div className="flex items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-gray-300 mr-4"></div>
-            <div className="text-left">
+            <img 
+              src={assets.team1}
+              alt="Testimonial"
+              className="w-16 h-16 rounded-full border"  
+            />
+            <div className="pl-3 text-left">
               <p className="font-bold">Abigael Songok</p>
-              <p className="text-black">CEO, Tujijenge</p>
+              <p className="text-orange-600">CEO, Tujijenge</p>
             </div>
           </div>
         </div>

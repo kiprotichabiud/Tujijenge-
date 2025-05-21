@@ -3,45 +3,47 @@ import { motion } from "framer-motion";
 
 const ComputerTraining = () => {
   const courseDetails = {
-    title: "Professional Computer Training Certification",
+    title: "Professional Computer Training ",
     description: "Master essential digital skills through our comprehensive hands-on program designed to boost your career in today's technology-driven world.",
-    duration: "3 months",
-    schedule: "Monday-Thursday, 10am-2pm",
-    certification: "Recognized Digital Skills Diploma",
-    price: "$850 (payment plans available)",
-    startDates: ["February 5", "May 12", "August 7"],
+    duration: "1 month",
+    schedule: "Monday-Friday, 2pm-6pm",
+    certification: "Certificate of Completion",
+    price: "2000",
+    startDates: ["July 5", "August 12", "September 7"],
     features: [
       "Microsoft Office Suite mastery",
-      "Web development fundamentals",
+      "Excel data analysis and visualization",  
       "Digital communication tools",
       "Data management and analysis",
-      "Cybersecurity essentials",
-      "Cloud computing applications"
+      "PowerPoint presentation skills",
+      "Access database management",
     ],
     testimonials: [
       {
-        name: "Michael T.",
+        name: "Timon ",
         role: "Administrative Assistant",
         text: "This course transformed my career prospects. The Excel skills I gained helped me secure a higher-paying position within weeks of completion.",
         rating: 5
       },
       {
-        name: "Jennifer L.",
-        role: "Small Business Owner",
-        text: "The practical approach made technology accessible for me. Now I can confidently manage my online business presence and operations.",
-        rating: 5
+        name: "Kiprotich",
+        role: "Web Developer",
+        text: "The hands-on approach and real-world projects made learning engaging and practical. I now feel confident in my web development skills.",
+        rating: 4
+       
       }
     ],
     instructors: [
       {
-        name: "Robert Chen",
-        specialty: "Office Applications & Data Analysis",
-        experience: "12 years in corporate IT training"
+        name: "Robert",
+        specialty: "IT & Digital Marketing",
+        experience: "6 years in corporate IT training"
       },
       {
-        name: "Priya Sharma",
-        specialty: "Web Development & Digital Marketing",
-        experience: "8 years as tech consultant"
+        name: "Cheruiyot",
+        specialty: "cyber services and digital marketing",
+        experience: "10 years in digital marketing"
+       
       }
     ]
   };
@@ -83,22 +85,34 @@ const ComputerTraining = () => {
       {/* Course Overview */}
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-start">
-          <div>
-            <motion.img 
-              src="https://media.istockphoto.com/id/1353769234/photo/training-course-e-learning-skill-business-internet-technology-concept-inscription-on-virtual.jpg?s=612x612&w=0&k=20&c=KHzA3Y-cw1iJNHRdV-fg3-QsAydE2rUHu6e-1WSYCt4=" 
-              alt="Computer Training" 
-              className="rounded-xl shadow-lg w-full h-[60vh]"
+          
+             <motion.div
+              className="rounded-sm shadow-lg w-full h-[60vh] overflow-hidden"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-            />
-          </div>
+            >
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source 
+                  src="https://videos.pexels.com/video-files/8276003/8276003-hd_1920_1080_30fps.mp4" 
+                  type="video/mp4" 
+                />
+                Your browser does not support the video tag.
+              </video>
+            </motion.div>
+          
           <div>
             <h2 className="text-3xl font-bold mb-6">Course Overview</h2>
             <p className="text-lg text-gray-700 mb-6">
               Our comprehensive program combines theoretical knowledge with extensive practical training in modern computer lab environments. 
-              You'll learn from industry professionals and gain real-world experience through hands-on projects.
+              
             </p>
             
             <div className="border-l-4 border-blue-900 p-4 mb-6">
@@ -120,7 +134,7 @@ const ComputerTraining = () => {
                   <svg className="w-5 h-5 text-blue-900 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
-                  <span><strong>Investment:</strong> {courseDetails.price}</span>
+                  <span><strong>Fee:</strong> {courseDetails.price}</span>
                 </li>
               </ul>
             </div>

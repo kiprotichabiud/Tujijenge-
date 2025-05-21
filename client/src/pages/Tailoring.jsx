@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 const TailoringCoursePage = () => {
   const courseDetails = {
     title: "Tailoring & Fashion Design",
-    description: "Transform your creativity into a career with our hands-on tailoring course.",
-    duration: "6 months",
+    description: "Transform your creativity into a career with our hands-on tailoring course and fashion design program for aspiring designers.",
+    duration: "4 months",
     schedule: "Monday-Friday, 9am-3pm",
-    certification: "Tujijenge Certificate",
+    certification: "Certificate of Completion",
     price: "Ksh 2000",
     startDate: "July 1st, 2025",
     features: [
@@ -20,26 +20,26 @@ const TailoringCoursePage = () => {
     ],
     instructors: [
       {
-        name: "Jane Doe",
+        name: "Jane",
         specialty: "Fashion Design & Pattern Making",
-        experience: "20 years in the fashion industry"
+        experience: "10+ years experience"
       },
       {
-        name: "John Smith",
+        name: "Lucy",
         specialty: "Tailoring & Garment Construction",
-        experience: "15 years as a master tailor"
+        experience: "15+ years experience"
       }
     ],
     testimonials: [
       {
-        name: "Alice W.",
-        role: "Boutique Owner",
-        text: "The tailoring course provided me with the skills and confidence to start my own boutique. The instructors were incredibly supportive!",
+        name: "Sarah ",
+        role: "Fashion Designer", 
+        text: "The course was life-changing! I learned so much and now run my own fashion line.",
         rating: 5
       },
       {
-        name: "Michael K.",
-        role: "Freelance Tailor",
+        name: "Cherop",
+        role: " Tailor",
         text: "I learned so much about garment construction and design. Now, I have a steady stream of clients and love what I do.",
         rating: 5
       }
@@ -84,15 +84,27 @@ const TailoringCoursePage = () => {
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div>
-            <motion.img 
-              src="https://media.istockphoto.com/id/2141396924/photo/sewing-equipment.jpg?s=612x612&w=0&k=20&c=Fr3p5z9S6e8Y2NWvj16jmZ8jrqCSV4z-qibg2GHjA6M=" 
-              alt="Tailoring" 
-              className="rounded-xl shadow-lg w-full h-[60vh]"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            />
+            <motion.div
+  className="rounded-sm shadow-lg w-full h-[60vh] overflow-hidden"
+  initial={{ opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+  transition={{ duration: 0.6 }}
+  viewport={{ once: true }}
+>
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="w-full h-full object-cover"
+  >
+    <source 
+      src="https://videos.pexels.com/video-files/4621688/4621688-sd_506_960_25fps.mp4" 
+      type="video/mp4" 
+    />
+    Your browser does not support the video tag.
+  </video>
+</motion.div>
           </div>
           <div>
             <h2 className="text-3xl font-bold mb-6">Course Overview</h2>
@@ -119,7 +131,7 @@ const TailoringCoursePage = () => {
                   <svg className="w-5 h-5 text-blue-900 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
-                  <span><strong>Investment:</strong> {courseDetails.price}</span>
+                  <span><strong>Fee:</strong> {courseDetails.price}</span>
                 </li>
               </ul>
             </div>

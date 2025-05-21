@@ -13,47 +13,24 @@ export default function Testimonials() {
   
   const testimonials = [
     {
-      quote: "We were struggling to make an impact in the digital world until we partnered with Stoa. Their personalized solutions and outstanding support have propelled our brand forward. Our social media engagement has increased by 78%, and we're seeing a 3x return on our investment.",
-      name: "Emily Turner",
-      role: "Founder of EcoLiving Essentials",
-      image: "/api/placeholder/64/64",
-      company: "EcoLiving"
-    },
-    {
-      quote: "Stoa's digital marketing expertise has been a game-changer for our business. Their tailored strategies increased our online visibility by 200%, and we've seen a 45% boost in conversions. They're more than an agency; they're our trusted growth partner!",
-      name: "Sarah Williams",
-      role: "CEO of TechPro Innovations",
-      image: "/api/placeholder/64/64",
-      company: "TechPro"
-    },
-    {
-      quote: "Stoa understands our unique industry needs and has consistently delivered exceptional results. Thanks to their data-driven approach, we've achieved a 50% increase in web traffic and a 32% boost in qualified leads. Choosing Stoa was one of the best decisions we've made!",
-      name: "John Anderson",
-      role: "Marketing Director at Health Solutions",
-      image: "/api/placeholder/64/64",
-      company: "Health Solutions"
-    },
-    {
-      quote: "The team at Stoa completely transformed our online presence. Their strategic approach to content marketing has significantly improved our brand visibility and customer engagement. Within six months, we saw a 65% increase in organic traffic.",
-      name: "Michael Chen",
-      role: "CMO at Infinity Software",
-      image: "/api/placeholder/64/64",
-      company: "Infinity"
-    },
-    {
-      quote: "Working with Stoa has been transformative for our startup. Their comprehensive digital marketing strategy helped us establish market presence quickly. Our customer acquisition costs dropped by 40% while conversion rates doubled.",
-      name: "Aisha Patel",
-      role: "Founder of NutriWell",
-      image: "/api/placeholder/64/64",
-      company: "NutriWell"
-    },
-    {
-      quote: "As a small business owner, finding the right marketing partner was crucial. Stoa delivered beyond expectations with personalized strategies that fit our budget. Our ROI increased by 85% in just three months. I couldn't be happier with the results!",
-      name: "David Rodriguez",
-      role: "Owner of Artisan Crafts",
-      image: "/api/placeholder/64/64",
-      company: "Artisan"
-    }
+  quote: "Before Tujijenge, I had no skills or income. After completing their tailoring program, I started my own business and now employ three other women from my community. This training changed my life completely.",
+  name: "Grace ",
+  role: "Tailoring Graduate",
+  image: "/api/placeholder/64/64",
+},
+{
+  quote: "The business skills I learned at Tujijenge helped me turn my small hairdressing stall into a proper salon. I now have a steady income and can support my family. The mentorship was invaluable.",
+  name: "James ",
+  role: "Hairdressing Graduate", 
+  image: "/api/placeholder/64/64",
+},
+{
+  quote: "As a single mother, Tujijenge gave me hope. Their computer training helped me get a job at a cyber cafe, and now I'm saving to open my own business. The mentorship offerd is top-notch.",
+  name: "Naomy",
+  role: "ICT Program Graduate",
+  image: "/api/placeholder/64/64",
+}
+   
   ];
 
   
@@ -92,7 +69,7 @@ export default function Testimonials() {
             Transforming Community<br className="hidden sm:block" /> with Skills
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto font-primary">
-            See how our clients achieved remarkable growth through our data-driven strategies and tailored solutions.
+            Discover how Tujijenge is empowering individuals through skill development and training.
           </p>
         </div>
 
@@ -139,9 +116,7 @@ export default function Testimonials() {
                 </div>
                 
                 {/* Subtle company logo/name at bottom */}
-                <div className="absolute bottom-4 right-4 opacity-10 font-bold text-2xl font-primary" style={{ color: colors.blue }}>
-                  {testimonial.company}
-                </div>
+               
               </div>
             </div>
           ))}
@@ -154,10 +129,10 @@ export default function Testimonials() {
           
           <div className="relative z-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-6 font-primary">
-              Ready to transform your digital presence?
+              Join Us in Making a Difference
             </h2>
             <p className="text-lg text-gray-900 mb-8 font-primary">
-              Join the ranks of successful businesses that have partnered with us.
+              Be part of our mission to empower individuals through skill development and training.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a href="/apply" className="bg-orange-600 text-white hover:bg-orange-700 font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">

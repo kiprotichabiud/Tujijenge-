@@ -1,6 +1,6 @@
 import React from 'react';
 import { useState, useEffect } from 'react';
-import { Globe, Users, Award, TrendingUp } from 'lucide-react';
+import { UserCheck, Users, GitMerge, Home, Heart, Repeat } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 // Brand colors
@@ -40,36 +40,36 @@ const CountUp = ({ end, duration = 2000 }) => {
 
 export default function Success() {
   const successMetrics = [
-    {
-      icon: <Globe className="w-8 h-8" style={{ color: colors.orange }} />,
-      number: 120,
-      suffix: '+',
-      title: "Countries Reached",
-      description: "Global digital education spanning continents"
-    },
-    {
-      icon: <Users className="w-8 h-8" style={{ color: colors.orange }} />,
-      number: 15,
-      suffix: '+',
-      title: "Expert Instructors",
-      description: "Highly skilled professionals driving learning"
-    },
-    {
-      icon: <Award className="w-8 h-8" style={{ color: colors.orange }} />,
-      number: 90,
-      suffix: '%',
-      title: "Career Success",
-      description: "Graduates landing their dream tech roles"
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8" style={{ color: colors.orange }} />,
-      number: 5000,
-      suffix: '+',
-      title: "Careers Transformed",
-      description: "Lives changed through digital skills"
-    }
-  ];
-  
+   {
+  icon: <UserCheck className="w-8 h-8" style={{ color: colors.orange }} />,
+  number: 300,
+  suffix: '+',
+  title: "Skilled Graduates",
+  description: "Youth equipped with  skills"
+},
+{
+  icon: <Users className="w-8 h-8" style={{ color: colors.orange }} />,
+  number: 8,
+  suffix: '+',
+  title: " Instructors",
+  description: "Experienced professionals in the field"
+},
+{
+  icon: <Repeat className="w-8 h-8" style={{ color: colors.orange }} />,
+  number: 98,
+  suffix: '%',
+  title: "Course Completion Rate",
+  description: "Percentage of students completing their courses"
+},
+{
+  icon: <Heart className="w-8 h-8" style={{ color: colors.orange }} />,
+  number: 300,
+  suffix: '+',
+  title: "Lives Impacted",
+  description: "Individuals positively affected by our programs"
+},
+];
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },

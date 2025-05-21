@@ -39,7 +39,7 @@ export default function Contact() {
               </div>
               <div className="flex-grow">
                 <h3 className="text-black font-medium mb-1 text-sm sm:text-base">Call us</h3>
-                <p className="text-black text-lg sm:text-xl font-medium break-words">+001 480 555-0103</p>
+                <p className="text-black text-lg sm:text-xl font-medium break-words">+254712909192</p>
               </div>
             </div>
             
@@ -50,7 +50,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-black font-medium mb-1">Email us</h3>
-                <p className="text-black text-xl font-medium">cateredplate@service.com</p>
+                <p className="text-black text-sm font-medium">info@tujijengecommunitydevelopers.org</p>
               </div>
             </div>
             
@@ -61,7 +61,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-black font-medium mb-1">Visit anytime</h3>
-                <p className="text-black text-xl font-medium">66 broklyn street, New York</p>
+                <p className="text-black text-xl font-medium">Segero, Eldoret</p>
               </div>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function Contact() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="cateredplate@gmail.com"
+                    placeholder="example@gmail.com"
                     className="w-full border border-gray-300 rounded-md p-2"
                   />
                 </div>
@@ -122,7 +122,7 @@ export default function Contact() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="(+45) 8566 7644"
+                    placeholder="(+254) 700000000"
                     className="w-full border border-gray-300 rounded-md p-2"
                   />
                 </div>
@@ -135,7 +135,7 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="How can we help hoy? fell free to ask us!"
+                  placeholder="Feel free to ask us anything!"
                   rows="4"
                   className="w-full border border-gray-300 rounded-md p-2"
                 />

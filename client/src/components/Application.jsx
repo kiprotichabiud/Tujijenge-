@@ -24,25 +24,25 @@ export default function Application() {
   const courses = [
     {
       id: "hairdressing",
-      title: "Professional Hairdressing",
-      duration: "6 months",
+      title: "Hairdressing and Beauty",
+      duration: "2 months",
       schedule: "Weekdays, 9am-3pm",
-      certification: "Industry-Recognized Certificate",
+      certification: "Certificate of Completion",
       featured: true
     },
     {
       id: "tailoring",
-      title: "Advanced Tailoring",
-      duration: "8 months",
+      title: "Tailoring and Design",
+      duration: "4 months",
       schedule: "Weekdays, 10am-4pm",
-      certification: "Professional Qualification"
+      certification: "Certificate of Completion"
     },
     {
       id: "computer-training",
-      title: "Computer Skills Masterclass",
-      duration: "3 months",
-      schedule: "Evenings, 6pm-9pm",
-      certification: "Digital Skills Certificate"
+      title: "Computer Skills Training",
+      duration: "1 month",
+      schedule: "Weekdays, 2pm-9pm",
+      certification: "Certificate of Completion"
     }
   ];
 
@@ -242,12 +242,13 @@ export default function Application() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
-              "Industry expert instructors with real-world experience",
-              "Flexible payment options with installment plans",
-              "Job placement assistance after successful completion",
-              "Small class sizes for personalized attention",
-              "Modern facilities with industry-standard equipment",
-              "Networking opportunities with industry professionals"
+                "Practical training from successful local entrepreneurs",
+  "Affordable payment plans with community support",
+  "Access to a network of industry professionals",
+  "Personalized mentorship throughout your journey",
+  "Hands-on learning with professional-grade tools",
+  "Flexible scheduling to fit your lifestyle",
+
             ].map((benefit, index) => (
               <motion.div 
                 key={index} 

@@ -3,31 +3,31 @@ import { motion } from "framer-motion";
 
 const Hairdressing = () => {
   const courseDetails = {
-    title: "Professional Hairdressing Certification",
+    title: "Professional Hairdressing ",
     description: "Master modern salon techniques through our comprehensive hands-on training program designed to launch your career in the beauty industry.",
-    duration: "6 months",
+    duration: "2 months",
     schedule: "Monday-Friday, 9am-3pm",
-    certification: "Internationally Recognized Diploma",
-    price: "$1,200 (payment plans available)",
-    startDates: ["January 15", "April 10", "September 5"],
+    certification: "Certificate of Completion",
+    price: "2000",
+    startDates: ["July 5", "April 10", "September 5"],
     image: "/images/hairdressing.jpg",
     features: [
-      "Professional hair cutting techniques",
-      "Advanced coloring and chemical treatments",
+      "Hair braiding and weaving",
+      "Hair design and styling",
       "Salon business management",
       "Client consultation skills",
-      "Modern styling and finishing",
+      "Modern hair coloring techniques",
       "Hair extensions and braiding"
     ],
     testimonials: [
       {
-        name: "Sarah K.",
+        name: "Sarah ",
         role: "Salon Owner",
         text: "This course gave me all the skills I needed to open my own successful salon. The business training was especially valuable!",
         rating: 5
       },
       {
-        name: "David M.",
+        name: "cheptoo",
         role: "Stylist",
         text: "The hands-on practice with real clients prepared me perfectly for my first job at a high-end salon.",
         rating: 5
@@ -35,14 +35,15 @@ const Hairdressing = () => {
     ],
     instructors: [
       {
-        name: "Maria Rodriguez",
+        name: "Maria",
         specialty: "Creative Cutting & Coloring",
-        experience: "15 years in luxury salons"
+        experience: "15 years in  salons"
       },
       {
-        name: "James Wilson",
-        specialty: "Men's Grooming & Barbering",
-        experience: "10 years as master barber"
+        name: "joyce",
+        specialty: "Salon Management & Business",
+        experience: "10 years as salon manager"
+       
       }
     ]
   };
@@ -85,22 +86,34 @@ const Hairdressing = () => {
       {/* Course Overview */}
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-start">
-          <div>
-            <motion.img 
-              src="https://media.istockphoto.com/id/660711480/photo/styling-hair-with-tools-in-barbershop-on-gray-background-top-view.jpg?s=612x612&w=0&k=20&c=GQSR5tgG-XZKZk1VdY4CO-nI3zPvCS1Ycs2qlm9YNO8="
-              alt="Hairdressing" 
-              className="rounded-xl shadow-lg w-full h-[60vh]"
+          
+             <motion.div
+              className="rounded-sm shadow-lg w-full h-[60vh] overflow-hidden"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-            />
-          </div>
+            >
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source 
+                  src="https://videos.pexels.com/video-files/3996898/3996898-sd_506_960_25fps.mp4" 
+                  type="video/mp4" 
+                />
+                Your browser does not support the video tag.
+              </video>
+            </motion.div>
+          
           <div>
             <h2 className="text-3xl font-bold mb-6">Course Overview</h2>
             <p className="text-lg text-gray-700 mb-6">
               Our comprehensive program combines theoretical knowledge with extensive practical training in modern salon environments. 
-              You'll learn from industry professionals and gain real-world experience through our student salon.
+              
             </p>
             
             <div className=" border-l-4 border-blue-900 p-4 mb-6">
@@ -122,7 +135,7 @@ const Hairdressing = () => {
                   <svg className="w-5 h-5 text-blue-900 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
-                  <span><strong>Investment:</strong> {courseDetails.price}</span>
+                  <span><strong>Fee:</strong> {courseDetails.price}</span>
                 </li>
               </ul>
             </div>
