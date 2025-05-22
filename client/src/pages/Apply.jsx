@@ -65,9 +65,6 @@ const Apply = () => {
     }
 
     try {
-      console.log("Submitting to:", `${API_BASE_URL}/api/applications`);
-      console.log("Form data:", formData);
-
       const response = await axios.post(
         `${API_BASE_URL}/api/applications`,
         {
@@ -85,10 +82,7 @@ const Apply = () => {
         }
       );
 
-      console.log("Response:", response);
-
       if (response.status === 201) {
-        console.log("Application submitted successfully:", response.data);
         setSubmitted(true);
         // Reset form
         setFormData({
@@ -98,26 +92,18 @@ const Apply = () => {
           program: "",
           message: "",
         });
-        setTimeout(() => navigate("/"), 5000);
+        setTimeout(() => navigate("/"), 10000);
       }
     } catch (err) {
-      console.error("Submission error:", err);
-      
       if (err.code === 'ECONNABORTED') {
         setError("Request timeout. Please check your connection and try again.");
       } else if (err.response) {
-        // Server responded with error status
-        console.error("Error response:", err.response);
         const errorMessage = err.response.data?.message || 
-                           `Server error: ${err.response.status} ${err.response.statusText}`;
+                         `Server error: ${err.response.status} ${err.response.statusText}`;
         setError(errorMessage);
       } else if (err.request) {
-        // Request was made but no response
-        console.error("No response received:", err.request);
         setError("No response from server. Please check if the server is running.");
       } else {
-        // Something else happened
-        console.error("Error:", err.message);
         setError(`Request failed: ${err.message}`);
       }
     } finally {
@@ -125,40 +111,11 @@ const Apply = () => {
     }
   };
 
-  // Test server connection
-  const testConnection = async () => {
-    try {
-      console.log("Testing connection to:", API_BASE_URL);
-      const response = await axios.get(`${API_BASE_URL}/`, { timeout: 5000 });
-      console.log("Server test response:", response.data);
-      alert(`Server connection successful! Response: ${JSON.stringify(response.data)}`);
-    } catch (err) {
-      console.error("Server test failed:", err);
-      alert(`Server connection failed: ${err.response?.status || err.message}`);
-    }
-  };
-
-  // Test applications endpoint specifically
-  const testApplicationsEndpoint = async () => {
-    try {
-      console.log("Testing applications endpoint:", `${API_BASE_URL}/api/applications`);
-      const response = await axios.get(`${API_BASE_URL}/api/applications`, { timeout: 5000 });
-      console.log("Applications endpoint response:", response.data);
-      alert(`Applications endpoint working! Response: ${JSON.stringify(response.data)}`);
-    } catch (err) {
-      console.error("Applications endpoint test failed:", err);
-      const errorMsg = err.response ? 
-        `HTTP ${err.response.status}: ${err.response.statusText}` : 
-        err.message;
-      alert(`Applications endpoint failed: ${errorMsg}`);
-    }
-  };
-
   if (submitted) {
     return (
       <section className="min-h-screen font-primary py-12 px-4 sm:px-6 lg:px-8 flex items-center">
         <div className="max-w-2xl w-full mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
-          <div className="bg-green-600 p-6 text-center">
+          <div className="bg-blue-950 p-6 text-center">
             <h1 className="text-3xl font-bold text-white">
               Application Submitted!
             </h1>
@@ -166,7 +123,7 @@ const Apply = () => {
           <div className="p-8 text-center">
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
               <svg
-                className="h-10 w-10 text-green-600"
+                className="h-10 w-10 text-orange-600"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -179,15 +136,13 @@ const Apply = () => {
                 />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">
+            <h2 className="text-2xl font-bold text-black mb-2">
               Thank You!
             </h2>
-            <p className="text-gray-600 mb-6">
-              Your application has been received. We'll contact you shortly.
+            <p className="text-gray-800 mb-6">
+              Your application has been received. We'll get back to you soon.
             </p>
-            <p className="text-sm text-gray-500">
-              You'll be redirected to the homepage in a few seconds...
-            </p>
+            
           </div>
         </div>
       </section>
@@ -205,29 +160,6 @@ const Apply = () => {
         </div>
 
         <div className="p-8">
-          {/* Debug section - remove in production */}
-          <div className="mb-4 p-3 bg-gray-100 rounded-lg">
-            <p className="text-sm text-gray-600">
-              <strong>API URL:</strong> {API_BASE_URL}/api/applications
-            </p>
-            <div className="mt-2 space-x-2">
-              <button
-                type="button"
-                onClick={testConnection}
-                className="px-3 py-1 bg-gray-500 text-white text-xs rounded hover:bg-gray-600"
-              >
-                Test Server Root
-              </button>
-              <button
-                type="button"
-                onClick={testApplicationsEndpoint}
-                className="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600"
-              >
-                Test Applications Endpoint
-              </button>
-            </div>
-          </div>
-
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-900 mb-4"></div>
