@@ -9,7 +9,7 @@ const Gallery = () => {
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const API_URL = 'http://localhost:5000/api/gallery';
+  const API_URL = "https://authentication-0wl9.onrender.com/api/gallery";
 
   // Enhancement #3: Dynamic Image Sizing
   const getImageUrl = (img, width = 800) => {
