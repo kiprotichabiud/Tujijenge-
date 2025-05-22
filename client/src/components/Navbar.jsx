@@ -78,7 +78,7 @@ const Navbar = () => {
                     {/* Logo and brand */}
                     <div className='flex-shrink-0 flex items-center'>
                         <Link to="/" className='flex items-center'>
-                            <img className='h-8 w-auto sm:h-10' src={assets.logo} alt="logo" />
+                            <img className='h-14 w-auto sm:h-10' src={assets.logo} alt="logo" />
                             <span className='ml-2 text-lg sm:text-xl font-bold font-primary text-black hidden sm:block'>Tujijenge Community Developers</span>
                             <span className='ml-2 text-lg font-primary font-bold text-black sm:hidden'>TUJIJENGE DEVELOPERS</span>
                         </Link>
