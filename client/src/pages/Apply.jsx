@@ -15,6 +15,9 @@ const Apply = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // API URL - make sure this matches your backend
+  const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || "https://authentication-0wl9.onrender.com";
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -40,6 +43,10 @@ const Apply = () => {
       setError("Phone number is required");
       return false;
     }
+    if (!/^[0-9\-\+\s]{9,15}$/.test(formData.phone.trim())) {
+      setError("Please enter a valid phone number");
+      return false;
+    }
     if (!formData.program) {
       setError("Please select a program");
       return false;
@@ -58,30 +65,76 @@ const Apply = () => {
     }
 
     try {
+      console.log("Submitting to:", `${API_BASE_URL}/api/applications`);
+      console.log("Form data:", formData);
+
       const response = await axios.post(
-        "https://authentication-0wl9.onrender.com/api/applications",
-        formData,
+        `${API_BASE_URL}/api/applications`,
+        {
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim().toLowerCase(),
+          phone: formData.phone.trim(),
+          program: formData.program,
+          message: formData.message.trim(),
+        },
         {
           headers: {
             "Content-Type": "application/json",
           },
+          timeout: 10000, // 10 seconds timeout
         }
       );
 
+      console.log("Response:", response);
+
       if (response.status === 201) {
-        console.log("Application submitted:", response.data);
+        console.log("Application submitted successfully:", response.data);
         setSubmitted(true);
-        setTimeout(() => navigate("/"), 5000); // Redirect after 5 seconds
+        // Reset form
+        setFormData({
+          fullName: "",
+          email: "",
+          phone: "",
+          program: "",
+          message: "",
+        });
+        setTimeout(() => navigate("/"), 5000);
       }
     } catch (err) {
       console.error("Submission error:", err);
-      setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Failed to submit application. Please try again."
-      );
+      
+      if (err.code === 'ECONNABORTED') {
+        setError("Request timeout. Please check your connection and try again.");
+      } else if (err.response) {
+        // Server responded with error status
+        console.error("Error response:", err.response);
+        const errorMessage = err.response.data?.message || 
+                           `Server error: ${err.response.status} ${err.response.statusText}`;
+        setError(errorMessage);
+      } else if (err.request) {
+        // Request was made but no response
+        console.error("No response received:", err.request);
+        setError("No response from server. Please check if the server is running.");
+      } else {
+        // Something else happened
+        console.error("Error:", err.message);
+        setError(`Request failed: ${err.message}`);
+      }
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  // Test server connection
+  const testConnection = async () => {
+    try {
+      console.log("Testing connection to:", API_BASE_URL);
+      const response = await axios.get(`${API_BASE_URL}/`, { timeout: 5000 });
+      console.log("Server test response:", response.data);
+      alert("Server connection successful!");
+    } catch (err) {
+      console.error("Server test failed:", err);
+      alert(`Server connection failed: ${err.message}`);
     }
   };
 
@@ -136,6 +189,20 @@ const Apply = () => {
         </div>
 
         <div className="p-8">
+          {/* Debug section - remove in production */}
+          <div className="mb-4 p-3 bg-gray-100 rounded-lg">
+            <p className="text-sm text-gray-600">
+              <strong>API URL:</strong> {API_BASE_URL}/api/applications
+            </p>
+            <button
+              type="button"
+              onClick={testConnection}
+              className="mt-2 px-3 py-1 bg-gray-500 text-white text-xs rounded hover:bg-gray-600"
+            >
+              Test Server Connection
+            </button>
+          </div>
+
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-900 mb-4"></div>
@@ -211,7 +278,6 @@ const Apply = () => {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                     placeholder="+254 700 000000"
                     required
-                    pattern="[0-9\-\+]{9,15}"
                   />
                 </div>
 
@@ -244,14 +310,18 @@ const Apply = () => {
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                     placeholder="Tell us about your expectations or any special requirements..."
+                    maxLength="500"
                   ></textarea>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {formData.message.length}/500 characters
+                  </p>
                 </div>
               </div>
 
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center"
+                  className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={isLoading}
                 >
                   {isLoading ? (
