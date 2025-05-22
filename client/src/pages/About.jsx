@@ -117,7 +117,7 @@ const AboutUs = () => {
       {/* Our Story Section */}
       <section 
         ref={storyRef}
-        className={`py-20 px-6 lg:px-12 relative bg-white transition-all duration-1000 ${storyInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+        className={`py-20 px-6 lg:px-12 relative bg-gray-50 transition-all duration-1000 ${storyInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
       >
         <div className="absolute top-0 right-0 w-64 h-64 bg- rounded-full filter blur-3xl opacity-10"></div>
         
