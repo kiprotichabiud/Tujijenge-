@@ -131,10 +131,26 @@ const Apply = () => {
       console.log("Testing connection to:", API_BASE_URL);
       const response = await axios.get(`${API_BASE_URL}/`, { timeout: 5000 });
       console.log("Server test response:", response.data);
-      alert("Server connection successful!");
+      alert(`Server connection successful! Response: ${JSON.stringify(response.data)}`);
     } catch (err) {
       console.error("Server test failed:", err);
-      alert(`Server connection failed: ${err.message}`);
+      alert(`Server connection failed: ${err.response?.status || err.message}`);
+    }
+  };
+
+  // Test applications endpoint specifically
+  const testApplicationsEndpoint = async () => {
+    try {
+      console.log("Testing applications endpoint:", `${API_BASE_URL}/api/applications`);
+      const response = await axios.get(`${API_BASE_URL}/api/applications`, { timeout: 5000 });
+      console.log("Applications endpoint response:", response.data);
+      alert(`Applications endpoint working! Response: ${JSON.stringify(response.data)}`);
+    } catch (err) {
+      console.error("Applications endpoint test failed:", err);
+      const errorMsg = err.response ? 
+        `HTTP ${err.response.status}: ${err.response.statusText}` : 
+        err.message;
+      alert(`Applications endpoint failed: ${errorMsg}`);
     }
   };
 
@@ -194,13 +210,22 @@ const Apply = () => {
             <p className="text-sm text-gray-600">
               <strong>API URL:</strong> {API_BASE_URL}/api/applications
             </p>
-            <button
-              type="button"
-              onClick={testConnection}
-              className="mt-2 px-3 py-1 bg-gray-500 text-white text-xs rounded hover:bg-gray-600"
-            >
-              Test Server Connection
-            </button>
+            <div className="mt-2 space-x-2">
+              <button
+                type="button"
+                onClick={testConnection}
+                className="px-3 py-1 bg-gray-500 text-white text-xs rounded hover:bg-gray-600"
+              >
+                Test Server Root
+              </button>
+              <button
+                type="button"
+                onClick={testApplicationsEndpoint}
+                className="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600"
+              >
+                Test Applications Endpoint
+              </button>
+            </div>
           </div>
 
           {isLoading ? (
