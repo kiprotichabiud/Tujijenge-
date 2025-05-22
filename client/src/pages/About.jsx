@@ -331,7 +331,7 @@ const AboutUs = () => {
             <Star className="w-12 h-12 text-orange-600 mx-auto" />
           </div>
           <blockquote className="text-2xl lg:text-3xl font-light mb-10">
-           "Tujijenge transformed our community. The personalized training and commitment to empowering youth through skill development helped us nurture talent that’s now driving real change and growth in our area."
+           "Tujijenge is transforming our community. The personalized training and commitment to empowering youth through skill development helps us nurture talent that’s now driving real change and growth."
           </blockquote>
           <div className="flex items-center justify-center">
             <img 
