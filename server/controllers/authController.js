@@ -52,8 +52,8 @@ export const register = async (req, res) => {
         const mailOptions = {
             from: process.env.SENDER_EMAIL,
             to: email,
-            subject: "Welcome to abiuds",
-            text: `Hello ${name},\n\nWelcome to our app! We're glad to have you on board.\n\nBest regards,\nThe Team`,
+            subject: "Welcome to Tujijenge Community Developers",
+            text: `Hello ${name},\n\nWelcome to our Community! We're glad to have you on board.\n\nBest regards,\nTujijenge Team`,
         };
         await transporter.sendMail(mailOptions);
         
