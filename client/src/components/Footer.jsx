@@ -29,26 +29,25 @@ export default function Footer() {
     { 
       title: "Courses", 
       links: [
-        "Tailoring",
-        "Hairdressing",
-        "Computer Training"
+        { name: "Tailoring", href: "/courses/tailoring" },
+        { name: "Hairdressing", href: "/courses/hairdressing" },
+        { name: "Computer Training", href: "/courses/computer-training" }
       ]
     },
     { 
       title: "Quick Links", 
       links: [
-        "Home",
-        "Courses",
-        "About"
-        
+        { name: "Home", href: "/" },
+        { name: "Gallery", href: "/gallery" },
+        { name: "About", href: "/about" }
       ]
     },
     { 
       title: "Support", 
       links: [
-        "FAQ",
-        "Privacy Policy",
-        "Terms of Service"
+        { name: "FAQ", href: "/faq" },
+        { name: "Privacy Policy", href: "/privacy-policy" },
+        { name: "Terms of Service", href: "/terms-of-service" }
       ]
     }
   ];
@@ -95,10 +94,10 @@ export default function Footer() {
                   {section.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       <a 
-                        href="#" 
+                        href={link.href} 
                         className="text-white hover:text-white transition-colors text-sm md:text-base"
                       >
-                        {link}
+                        {link.name}
                       </a>
                     </li>
                   ))}
