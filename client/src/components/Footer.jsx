@@ -9,7 +9,7 @@ export default function Footer() {
   const socialLinks = [
     { 
       icon: <Facebook className="w-5 h-5 md:w-6 md:h-6" />, 
-      href: "https://facebook.com/" 
+      href: "https://www.facebook.com/tujijenge.community.developers" 
     },
     { 
       icon: <Twitter className="w-5 h-5 md:w-6 md:h-6" />, 
@@ -21,7 +21,7 @@ export default function Footer() {
     },
     { 
       icon: <Linkedin className="w-5 h-5 md:w-6 md:h-6" />, 
-      href: "https://linkedin.com/" 
+      href: "https://www.linkedin.com/in/abigaelsongokphd" 
     }
   ];
 
