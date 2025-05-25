@@ -140,8 +140,8 @@ const AboutUs = () => {
               <div className="aspect-square relative z-10 rounded-2xl overflow-hidden shadow-2xl transform   transition-all duration-500">
                 <div className="absolute inset-0  opacity-90"></div>
                 <img 
-                  src="https://scontent.fnbo15-1.fna.fbcdn.net/v/t39.30808-6/485381793_4067583706819192_6552606714511235134_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=O3H6UByzN4YQ7kNvwH-LYay&_nc_oc=AdkfHHHtC14Vbcfi79aFt_AFYAaRYFG_f-ZzrJser094MgplO-6MeUYoAxpL-u86lwU&_nc_zt=23&_nc_ht=scontent.fnbo15-1.fna&_nc_gid=swBuxPrVOZAABSxFXy3mGw&oh=00_AfIL7rijwoyhe0_98eG-2Pb168G_uWHpBfmwL6LLHx-NFA&oe=682FE6D7" 
-                  alt="" 
+                  src={assets.about} 
+                  alt="About Us"
                   className="w-full h-full object-cover mix-blend-overlay" 
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">

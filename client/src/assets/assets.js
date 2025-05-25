@@ -13,6 +13,7 @@ import team from './team.jpg'
 import team1 from './team1.png'
 import team2 from './team2.png'
 import team3 from './team3.png'
+import about from './about.jpg'
 
 export const assets = {
     arrow_icon,
@@ -29,5 +30,6 @@ export const assets = {
     team,
     team1,
     team2,
-    team3
+    team3,
+    about
 }
