@@ -71,21 +71,26 @@ const Header = () => {
     }
   }, [imagesLoaded, slides.length])
 
-  // Background transition variants
+  // Background transition variants - Fixed for smoother crossfade
   const backgroundVariants = {
-    enter: { opacity: 0 },
+    enter: { 
+      opacity: 0,
+      scale: 1.05
+    },
     center: { 
       opacity: 1,
+      scale: 1,
       transition: {
-        duration: 1.5,
-        ease: [0.33, 1, 0.68, 1]
+        duration: 2,
+        ease: [0.25, 0.46, 0.45, 0.94]
       }
     },
     exit: {
       opacity: 0,
+      scale: 0.95,
       transition: {
         duration: 1.5,
-        ease: [0.33, 1, 0.68, 1]
+        ease: [0.25, 0.46, 0.45, 0.94]
       }
     }
   }
@@ -130,22 +135,28 @@ const Header = () => {
   return (
     <div className="relative h-screen w-full overflow-hidden font-primary">
       {/* Background Images with smooth crossfade */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentBgIndex}
-          className="absolute inset-0"
-          initial="enter"
-          animate="center"
-          exit="exit"
-          variants={backgroundVariants}
-        >
-          <div 
-            className="h-full w-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${slides[currentBgIndex].image})` }}
-          />
-          <div className="absolute inset-0 bg-black/70" />
-        </motion.div>
-      </AnimatePresence>
+      <div className="absolute inset-0">
+        <AnimatePresence>
+          {slides.map((slide, index) => (
+            index === currentBgIndex && (
+              <motion.div
+                key={index}
+                className="absolute inset-0"
+                initial="enter"
+                animate="center"
+                exit="exit"
+                variants={backgroundVariants}
+              >
+                <div 
+                  className="h-full w-full bg-cover bg-center"
+                  style={{ backgroundImage: `url(${slide.image})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+              </motion.div>
+            )
+          ))}
+        </AnimatePresence>
+      </div>
       
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
@@ -157,18 +168,20 @@ const Header = () => {
                 initial="hidden"
                 animate="visible"
                 variants={containerVariants}
-                className="text-white"
+                className="text-white drop-shadow-lg"
               >
                 {/* Title with word-by-word animation */}
                 <motion.h1 
-                  className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 leading-tight"
+                  className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 leading-tight text-shadow-lg"
+                  style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
                 >
                   {splitWords(slides[currentBgIndex].title)}
                 </motion.h1>
                 
                 {/* Subtitle */}
                 <motion.p 
-                  className="text-lg md:text-xl lg:text-2xl mb-12 text-gray-200 max-w-3xl leading-relaxed"
+                  className="text-lg md:text-xl lg:text-2xl mb-12 text-gray-100 max-w-3xl leading-relaxed"
+                  style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.8)' }}
                   variants={containerVariants}
                 >
                   {splitWords(slides[currentBgIndex].subtitle)}
@@ -182,10 +195,11 @@ const Header = () => {
                 >
                   <Link to="/login">
                     <motion.button 
-                      className="bg-transparent text-white border font-semibold px-8 py-4 text-lg flex items-center gap-3"
+                      className="bg-white/10 backdrop-blur-sm text-white border border-white/30 font-semibold px-8 py-4 text-lg flex items-center gap-3 "
                       whileHover={{ 
                         scale: 1.05,
-                        backgroundColor: "rgba(255,255,255,0.1)"
+                        backgroundColor: "rgba(255,255,255,0.2)",
+                        borderColor: "rgba(255,255,255,0.5)"
                       }}
                       whileTap={{ scale: 0.95 }}
                     >
@@ -209,7 +223,7 @@ const Header = () => {
             key={index}
             onClick={() => setCurrentBgIndex(index)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${ 
-              currentBgIndex === index ? 'bg-white' : 'bg-white/40'
+              currentBgIndex === index ? 'bg-white shadow-lg' : 'bg-white/40'
             }`}
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
