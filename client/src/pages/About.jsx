@@ -325,7 +325,7 @@ const AboutUs = () => {
       </section>
 
       {/* Testimonial Section */}
-      <section className="py-20 m-8 px-6 lg:px-12 bg-blue-900 relative  rounded-3xl">
+      <section className="py-20 m-8 px-6 lg:px-12 bg-blue-950 relative  rounded-3xl">
         <div className="max-w-4xl mx-auto text-center text-white">
           <div className="mb-8">
             <Star className="w-12 h-12 text-orange-600 mx-auto" />
