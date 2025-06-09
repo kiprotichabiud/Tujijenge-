@@ -1,12 +1,45 @@
 import React from 'react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle, ChevronRight, ArrowRight, Calendar, Clock, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// Custom hook for intersection observer (react window functionality)
+const useInView = (threshold = 0.1) => {
+  const [inView, setInView] = useState(false);
+  const ref = useRef();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { threshold }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, [threshold]);
+
+  return [ref, inView];
+};
+
 export default function Application() {
   const [activeStep, setActiveStep] = useState(1);
   const navigate = useNavigate();
+  
+  // React window hooks for each section
+  const [headerRef, headerInView] = useInView(0.1);
+  const [stepsRef, stepsInView] = useInView(0.1);
+  const [coursesRef, coursesInView] = useInView(0.1);
+  const [benefitsRef, benefitsInView] = useInView(0.1);
   
   // Brand colors
   const colors = {
@@ -101,10 +134,12 @@ export default function Application() {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-6xl mx-auto">
+        {/* Header - with react window */}
         <motion.div 
+          ref={headerRef}
           className="text-center mb-12"
           initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          animate={headerInView ? { y: 0, opacity: 1 } : { y: -20, opacity: 0 }}
           transition={{ duration: 0.7 }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight" style={{ color: colors.black, fontFamily: 'var(--font-primary, sans-serif)' }}>
@@ -115,12 +150,13 @@ export default function Application() {
           </p>
         </motion.div>
         
-        {/* Application Process Steps */}
+        {/* Application Process Steps - with react window */}
         <motion.div 
+          ref={stepsRef}
           className="mb-12 bg-white rounded-xl shadow-sm p-6 border border-gray-200"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          animate={stepsInView ? "visible" : "hidden"}
         >
           <h3 className="text-xl sm:text-2xl font-semibold mb-6" style={{ color: colors.black, fontFamily: 'var(--font-primary, sans-serif)' }}>
             Application Process
@@ -163,12 +199,13 @@ export default function Application() {
           </div>
         </motion.div>
         
-        {/* Featured Courses */}
+        {/* Featured Courses - with react window */}
         <motion.div 
+          ref={coursesRef}
           className="bg-white rounded-xl shadow-sm p-6 mb-12 border border-gray-200"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          animate={coursesInView ? "visible" : "hidden"}
           transition={{ delay: 0.3 }}
         >
           <h3 className="text-xl sm:text-2xl font-semibold mb-6" style={{ color: colors.black, fontFamily: 'var(--font-primary, sans-serif)' }}>
@@ -179,7 +216,6 @@ export default function Application() {
               <motion.div 
                 key={index} 
                 className={`rounded-lg p-6 transition-all ${course.featured ? 'border border-gray-200' : 'border border-gray-200'}`}
-               
                 variants={itemVariants}
                 whileHover={cardHoverVariants.hover}
                 transition={{ delay: index * 0.1 }}
@@ -229,12 +265,13 @@ export default function Application() {
           </div>
         </motion.div>
         
-        {/* Benefits */}
+        {/* Benefits - with react window */}
         <motion.div 
+          ref={benefitsRef}
           className="bg-white rounded-xl shadow-sm p-6 border border-gray-200"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          animate={benefitsInView ? "visible" : "hidden"}
           transition={{ delay: 0.6 }}
         >
           <h3 className="text-xl sm:text-2xl font-semibold mb-6" style={{ color: colors.black, fontFamily: 'var(--font-primary, sans-serif)' }}>
