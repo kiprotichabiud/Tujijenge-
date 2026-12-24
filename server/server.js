@@ -7,10 +7,12 @@ import authRouter from './routes/authRoutes.js';
 import userRouter from './routes/userRoutes.js';
 import galleryRoutes from './routes/gallery.js';
 import applicationRoutes from './routes/applicationRoutes.js';
+import dns from "node:dns";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 // Connect to MongoDB
 connectDB();
 
