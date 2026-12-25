@@ -78,7 +78,8 @@ const Apply = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          timeout: 10000, // 10 seconds timeout
+          // Render may take longer than 10 seconds to wake a scaled-down service.
+          timeout: 60000,
         }
       );
 
@@ -95,8 +96,8 @@ const Apply = () => {
         setTimeout(() => navigate("/"), 10000);
       }
     } catch (err) {
-      if (err.code === 'ECONNABORTED') {
-        setError("Request timeout. Please check your connection and try again.");
+      if (err.code === 'ECONNABORTED' || err.code === 'ETIMEDOUT') {
+        setError("The server is taking longer than expected. Please wait a moment and try again.");
       } else if (err.response) {
         const errorMessage = err.response.data?.message || 
                          `Server error: ${err.response.status} ${err.response.statusText}`;
