@@ -20,6 +20,9 @@ const allowedOrigins = [
   'https://tujijenge-community-developers.vercel.app'
 ];
 
+const isTujijengeVercelDeployment = (origin) =>
+  /^https:\/\/tujijenge-community-developers(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -28,7 +31,7 @@ app.use(cookieParser());
 app.use(cors({
   origin: function (origin, callback) {
     // Allow requests with no origin (like mobile apps, curl requests)
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin) || isTujijengeVercelDeployment(origin)) {
       callback(null, true);
     } else {
       console.log('Blocked by CORS:', origin);

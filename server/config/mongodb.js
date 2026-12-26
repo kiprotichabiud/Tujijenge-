@@ -6,8 +6,10 @@ const connectDB = async () => {
     console.log('Connected to MongoDB');
   });
 
-  await mongoose.connect(`${process.env.MONGODB_URI}/mern`, {
-    
-  });
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is not configured');
+  }
+
+  await mongoose.connect(process.env.MONGODB_URI, { dbName: 'mern' });
 };
 export default connectDB;
