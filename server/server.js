@@ -1,4 +1,5 @@
 import express from 'express';
+import dns from 'node:dns';
 import cors from 'cors';
 import 'dotenv/config';
 import cookieParser from 'cookie-parser';
@@ -11,8 +12,7 @@ import applicationRoutes from './routes/applicationRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
-connectDB();
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 // Allow only specific origins
 const allowedOrigins = [
@@ -51,7 +51,17 @@ app.use('/api/user', userRouter);
 app.use('/api/gallery', galleryRoutes);
 app.use('/api/applications', applicationRoutes);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+// Start accepting requests only after MongoDB is connected.
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to connect to MongoDB. Server was not started:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
